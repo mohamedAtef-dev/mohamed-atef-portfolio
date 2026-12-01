@@ -5,7 +5,7 @@ import Main from "./components/3-main/main"
 import Contact from "./components/4-contact/contact"
 import Footer from "./components/5-footer/footer"
 import ScrollToTop from "./components/scrolltotop/scrolltotop"
-import { ThemeProvider } from "./context/ThemeContext"
+import { ThemeProvider } from "./context/ThemeProvider"
 
 
 
