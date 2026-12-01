@@ -5,8 +5,8 @@ export interface Project {
     imgPath: string;
     githubLink?: string; 
     demoLink?: string;   
-    description: string;   // الوصف بالإنجليزية
-    descriptionAr: string; // الوصف بالعربية
+    description: string;
+    descriptionAr: string;
 }
 export const myProjects: Project[] = [
   // HTML & CSS
@@ -102,5 +102,14 @@ export const myProjects: Project[] = [
       githubLink: "https://github.com/mohamedatef-dev/ecommerce-store",
       demoLink: "https://mohamedatef-dev.github.io/ecommerce-store/"
     },
-  //  مثال لإضافة مشروع React مستقبلاً:
+    {
+        id: 11,
+        projectTitle: "Notion Clone",
+        category: ["next", "tailwind"],
+        imgPath: "public/11.jpg.jpg",
+        description: "A full-stack collaborative workspace and note-taking web application built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, Convex, and Clerk authentication, featuring real-time updates, nested pages, and dark/light mode.",
+        descriptionAr: "تطبيق مساحة عمل وملاحظات تفاعلي متكامل مبني باستخدام Next.js و TypeScript و Tailwind CSS و shadcn/ui مع Convex للمزامنة الفورية و Clerk للمصادقة، ويدعم الصفحات المتداخلة والوضع الليلي والنهاري.",
+        githubLink: "https://github.com/mohamedAtef-dev/notion-clone",
+        demoLink: "https://notion-clone-mohamedatef-dev.vercel.app",
+      },
 ];

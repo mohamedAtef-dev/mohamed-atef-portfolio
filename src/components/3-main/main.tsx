@@ -4,7 +4,7 @@ import './main.css';
 import { FaLink, FaGithub, FaArrowRight} from 'react-icons/fa6';
 
 import { myProjects, type Project } from '../../data/myProjects';
-import { AnimatePresence, motion } from 'motion/react'; //  AnimatePresence   => filtering خصوصًا أثناء ال  Dom لمراقبة العناصر التي تدخل وتخرج من الـ 
+import { AnimatePresence, motion } from 'motion/react';
 
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n';
@@ -14,6 +14,7 @@ const FILTER_CATEGORIES = [
   { key: 'css', labelKey: 'main.css' },
   { key: 'js', labelKey: 'main.js' },
   { key: 'bootstrap', labelKey: 'main.bootstrap' },
+  { key: 'tailwind', labelKey: 'Tailwind CSS' },
   { key: 'react', labelKey: 'main.react' },
   { key: 'next', labelKey: 'main.next' },
 ] as const;
@@ -72,7 +73,7 @@ const Main = () => {
 
         className='card'>
         <img width={266} src={item.imgPath} alt={item.projectTitle} loading="lazy"/>
-        <div  className="box"> {/* style={{width: '266px'}} */}
+        <div  className="box">
         <h1 className="title">{item.projectTitle}</h1>
             <p className="sub-title">
                 {i18n.language === 'ar' ? item.descriptionAr : item.description}
@@ -123,60 +124,3 @@ const Main = () => {
     );
 };
 export default Main;
-
-
-// React State لتحديد الـ category المختارة.
-// Filtering لتصفية المشاريع.
-// i18next للترجمة عربي/إنجليزي.
-// Motion لعمل animations للكروت.
-// وفي الآخر عرض روابط GitHub وDemo لكل مشروع.
-
-// هشرحهولك من فوق لتحت، وبعدها أربطلك كل جزء بالصورة الكبيرة.
-
-// myProjects
-//     │
-//     ▼
-// currentActive
-//     │
-//     ▼
-// filter()
-//     │
-//     ▼
-// filteredProjects
-//     │
-//     ▼
-// map()
-//     │
-//     ▼
-// motion.article
-//     │
-//     ├── image
-//     ├── title
-//     ├── description
-//     ├── GitHub
-//     └── Demo
-
-
-// ,
-
-
-
-// FILTER_CATEGORIES
-//         │
-//         ▼
-//       map()
-//         │
-//         ▼
-//      Buttons
-//         │
-//         ▼
-//      onClick
-//         │
-//         ▼
-// setCurrentActive()
-//         │
-//         ▼
-//  React Re-render
-//         │
-//         ▼
-//  filter projects again

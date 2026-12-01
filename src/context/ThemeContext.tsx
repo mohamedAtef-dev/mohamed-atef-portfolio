@@ -1,20 +1,11 @@
-    import { createContext, useEffect, useState, type ReactNode } from "react";
-
-    type Theme = "light" | "dark";
-
-    interface ThemeContextType {
-    theme: Theme;
-    toggleTheme: () => void; // void => لاترجع شئ
-    }
-
-    // eslint-disable-next-line react-refresh/only-export-components
-    export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+    import { useEffect, useState, type ReactNode } from "react";
+    import { ThemeContext, type Theme } from "./ThemeContext";
 
     export function ThemeProvider({ children }: { children: ReactNode }) {
     const [theme, setTheme] = useState<Theme>(() => {
         const savedTheme = localStorage.getItem("currentMode") as Theme | null;
         if (savedTheme) return savedTheme;
-        
+
         return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     });
 
